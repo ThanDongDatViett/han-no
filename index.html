@@ -55,6 +55,32 @@
   -->
   <div id="loading" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-family:sans-serif;color:#888">Đang tải Hán Nô…</div>
   <script>window.addEventListener('flutter-first-frame', function () { var e = document.getElementById('loading'); if (e) e.remove(); });</script>
+  <script>
+    // Giữ file của trang trong trình duyệt để lần sau mở nhanh (sw.js do
+    // tool/build_sw.dart tạo lúc đưa lên web). Chỉ chạy sau khi app đã hiện,
+    // để không tranh mạng với lần mở đầu.
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      var started = false;
+      function use(worker) {
+        if (!worker) return;
+        function check() { if (worker.state === 'installed') worker.postMessage('activate'); }
+        worker.addEventListener('statechange', check);
+        check();
+      }
+      function start() {
+        if (started) return;
+        started = true;
+        navigator.serviceWorker.register('sw.js').then(function (reg) {
+          use(reg.waiting);
+          use(reg.installing);
+          reg.addEventListener('updatefound', function () { use(reg.installing); });
+        }).catch(function () {});
+      }
+      window.addEventListener('flutter-first-frame', start);
+      setTimeout(start, 60000);
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

@@ -126827,7 +126827,7 @@ return null},
 $S:0}
 A.H7.prototype={
 D(a){var s=this.c
-return A.bki("assets/images/logo.png",null,B.d3,null,s,"H\xe1n N\xf4",s)}}
+return A.bki("assets/images/logo.webp",null,B.d3,null,s,"H\xe1n N\xf4",s)}}
 A.kV.prototype={
 I(){return"AppTab."+this.b},
 gco(){switch(this.a){case 0:var s=$.t().a===B.e?"Roadmap":"L\u1ed9 tr\xecnh"
